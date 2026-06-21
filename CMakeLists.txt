@@ -8,8 +8,12 @@ include(cmake/update_submodules.cmake)
 add_library(cxx_setup INTERFACE)
 target_compile_features(cxx_setup INTERFACE cxx_std_23)
 
-# Set ASan and UBSan
-target_compile_options(cxx_setup INTERFACE "$<$<CONFIG:Debug>:-fsanitize=address;-fsanitize=undefined>")
+option(TINYCOL_WERROR "Warnings should be treated as errors if ON" OFF)
+
+target_compile_options(cxx_setup INTERFACE
+  -Wall -Wextra -Wpedantic
+  "$<$<BOOL:TINYCOL_WERROR>:-Werror>"                             # Set -Werror flag only if TINYCOL_WERROR is set
+  "$<$<CONFIG:Debug>:-fsanitize=address;-fsanitize=undefined>")   # Set ASan and UBSan only if build type set to Debug
 target_link_options(cxx_setup INTERFACE "$<$<CONFIG:Debug>:-fsanitize=address;-fsanitize=undefined>")
 
 # Carry project directory in include path

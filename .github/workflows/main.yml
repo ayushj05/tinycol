@@ -13,7 +13,7 @@ jobs:
           submodules: recursive
       
       - name: Configure CMake
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+        run: cmake -S . -B build -DTINYCOL_WERROR=ON -DCMAKE_BUILD_TYPE=Debug
       
       - name: Build
         run: cmake --build build --parallel
