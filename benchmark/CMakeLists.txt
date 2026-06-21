@@ -1,0 +1,2 @@
+add_executable(core_benchmark core_benchmark.cpp)
+target_link_libraries(core_benchmark PRIVATE cxx_setup benchmark::benchmark_main tinycol_core)

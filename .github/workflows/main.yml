@@ -1,0 +1,22 @@
+name: Basic tests
+
+on: [push, pull_request]
+
+jobs:
+  build-ubuntu:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout with submodules recursive
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      
+      - name: Configure CMake
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+      
+      - name: Build
+        run: cmake --build build --parallel
+      
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure
